@@ -1,3 +1,10 @@
-Release Notes
-
-[Release 2.4]
+* Date range chooser in analytics to choose what time period to graph data over - mainly useful for the hourly queries. 
+* Day/Hour choice in analytics. 
+* Filter by Region uses the title not the id of a region when autocompleting.
+* Filter by Region gets it's filter list from ref_geo_regions now. ref_geo_regions is the authoritative source of region data from now onwards.
+* NUTS1, ISO Countries and UK Countries are now supported as region types.
+* DB: Three different stored procedures are called, one every 5 mins, one every hour and one every day. They update the various materialized view tables so that we have quick current data, hourly 4 day window updates (for Twitter compliance) and daily complete refreshes (for new regions being added).
+* DB: Event Scheduling is also now turned on (see above)
+* DB:  mat_view_regions is now calculated using geographic function to compare the location in live_text with the boundary in ref_geo_regions
+* DB: mat_view_days and mat_view_hours are additional tables which help query performance they contain all days and all hours respectively for which there exists data.
+* DB: mat_view_timeseries_date and mat_view_timeseries_hour are now periodically updated to contain data to be used by the timeseries analytics graphs.
