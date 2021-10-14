@@ -1,1 +1,1 @@
-Welcome to the frontend wiki!
+[Release 2.4]
