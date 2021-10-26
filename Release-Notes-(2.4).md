@@ -8,3 +8,4 @@
 * DB:  mat_view_regions is now calculated using geographic function to compare the location in live_text with the boundary in ref_geo_regions
 * DB: mat_view_days and mat_view_hours are additional tables which help query performance they contain all days and all hours respectively for which there exists data.
 * DB: mat_view_timeseries_date and mat_view_timeseries_hour are now periodically updated to contain data to be used by the timeseries analytics graphs.
+* DB: scheduled task also rebuilds the tables with OPTIMIZE TABLE every day 
