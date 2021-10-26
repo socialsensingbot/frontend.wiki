@@ -6,7 +6,7 @@
 * NUTS1, ISO Countries and UK Countries are now supported as region types.
 
 ### Database Changes
-* DB: Three different stored procedures are called, one every 5 mins, one every hour and one every day. They update the various materialized view tables so that we have quick current data, hourly 4 day window updates (for Twitter compliance) and daily complete refreshes (for new regions being added).
+* Three different stored procedures are called, one every 5 mins, one every hour and one every day. They update the various materialized view tables so that we have quick current data, hourly 4 day window updates (for Twitter compliance) and daily complete refreshes (for new regions being added).
 * Event Scheduling is also now turned on (see above)
 * mat_view_regions is now calculated using geographic function to compare the location in live_text with the boundary in ref_geo_regions
 * mat_view_days and mat_view_hours are additional tables which help query performance they contain all days and all hours respectively for which there exists data.
