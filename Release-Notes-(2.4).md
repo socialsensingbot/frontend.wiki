@@ -21,7 +21,7 @@
 * All tests have been fixed and several timing issues (especially in analytics) have been fixed.
 * New test 13_url_state_through_components_spec.js added to deal with issues moving between the application parts and maintaining/shedding state as required.
 
-###Issues resolved
+### Issues resolved
 * Region selection box on Analytics #310
 * Empty Drop Downs #311
 * Graph Menu #309
