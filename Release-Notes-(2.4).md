@@ -2,13 +2,15 @@
 * Date range chooser in analytics to choose what time period to graph data over - mainly useful for the hourly queries. 
 * Day/Hour choice in analytics. 
 * Filter by Region uses the title not the id of a region when autocompleting.
-* Filter by Region gets it's filter list from ref_geo_regions now. ref_geo_regions is the authoritative source of region data from now onwards.
 * NUTS1, ISO Countries and UK Countries are now supported as region types.
 * Retrospective tweets can now be displayed previously determined by the existance of html field - no longer required. NB: if the profile picture is broken non is shown.
-* Geography is loaded one region at a time as the size of the data broken API Gateway's limit.
-* All data from the server over a specified limit is now GZIP'ed.
 * Lots of small changes to help support retrospective data display made to support the demo environment.
+* Filter by Region gets it's filter list from ref_geo_regions now. ref_geo_regions is the authoritative source of region data from now onwards.
 
+### Server (Lamda) Changes
+* The server call for the new stats calculation uses the same REST request, the old one is now .../complex-stats ready for the addition of more complex criteria.
+* All data from the server over a specified limit is now GZIP'ed.
+* Geography is loaded one region at a time as the size of the data broken API Gateway's limit.
 
 ### Database Changes
 * Three different stored procedures are called, one every 5 mins, one every hour and one every day. They update the various materialized view tables so that we have quick current data, hourly 4 day window updates (for Twitter compliance) and daily complete refreshes (for new regions being added).
@@ -22,6 +24,7 @@
 * The table mat_data_days has been added, this contains the total number of days for the common criteria that have data. Used for exceedance.
 * The table mat_view_text count contains the daily totals for the common criteria. Also used for exceedance.
 * The most common use case of exceedance has been optimised
+* Unused tables deleted.
 
 ### Test Changes
 
