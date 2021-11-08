@@ -21,6 +21,7 @@
 * Scheduled task also rebuilds the tables with OPTIMIZE TABLE every day 
 * Internal_debug table stores the debug logging from stored procedures
 * The materialized views for the analytics timeseries now have a prefix in source_text which is the MD5 hash of source + ":" + hazard + ":" + region, boolean searches are now prefixed with something like +(5675675675de65ed76e cf45f765765f6f567f) which means that the text search should also match one of the hashes. This effectively creates a combined free text and field index 😄 
+* The possible enumerated and boolean criteria (which I refer to as the common criteria) are listed in the table mat_view_map_criteria. This is to support faster exceedance calculations.
 * The table mat_data_days has been added, this contains the total number of days for the common criteria that have data. Used for exceedance.
 * The table mat_view_text count contains the daily totals for the common criteria. Also used for exceedance.
 * The most common use case of exceedance has been optimised
