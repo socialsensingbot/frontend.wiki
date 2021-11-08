@@ -3,7 +3,7 @@
 * Day/Hour choice in analytics. 
 * Filter by Region uses the title not the id of a region when autocompleting.
 * NUTS1, ISO Countries and UK Countries are now supported as region types.
-* Retrospective tweets can now be displayed previously determined by the existance of html field - no longer required. NB: if the profile picture is broken non is shown.
+* Retrospective tweets can now be displayed previously determined by the existance of html field - no longer required. NB: if the profile picture is broken nothing is shown.
 * Lots of small changes to help support retrospective data display made to support the demo environment.
 * Filter by Region gets it's filter list from ref_geo_regions now. ref_geo_regions is the authoritative source of region data from now onwards.
 
