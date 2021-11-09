@@ -2,6 +2,7 @@
 * Date range chooser in analytics to choose what time period to graph data over - mainly useful for the hourly queries. 
 * Day/Hour choice in analytics. 
 * Filter by Region uses the title not the id of a region when autocompleting.
+* Filter by Region orders the list by the level of the region type, so countries before counties.
 * NUTS1, ISO Countries and UK Countries are now supported as region types.
 * Retrospective tweets can now be displayed previously determined by the existence of html field - no longer required. NB: if the profile picture is broken nothing is shown.
 * Lots of small changes to help support retrospective data display made to support the demo environment.
