@@ -18,7 +18,9 @@
 ### Database Changes
 * Three different stored procedures are called, one every 5 mins, one every hour and one every day. They update the various materialized view tables so that we have quick current data, hourly 4 day window updates (for Twitter compliance) and daily complete refreshes (for new regions being added).
 * Event Scheduling is also now turned on (see above)
-* mat_view_regions is now calculated using geographic function to compare the location in live_text with the boundary in ref_geo_regions
+* mat_view_regions is now calculated using geographic function to compare the location in live_text with the boundary in ref_geo_regions.
+* The boundaries have been fixed so that MySQL considers them correct. In some cases this required adding a small (metres) extension to their boundary to remove artefacts.
+* Invalid X,Y co-ordinates (outside of UK bounding box) are swapped around each night, temporary fix until the data is consistent.
 * mat_view_days and mat_view_hours are additional tables which help query performance they contain all days and all hours respectively for which there exists data.
 * mat_view_timeseries_date and mat_view_timeseries_hour are now periodically updated to contain data to be used by the timeseries analytics graphs.
 * Scheduled task also rebuilds the tables with OPTIMIZE TABLE every day 
@@ -28,7 +30,7 @@
 * The table mat_data_days has been added, this contains the total number of days for the common criteria that have data. Used for exceedance.
 * The table mat_view_text count contains the daily totals for the common criteria. Also used for exceedance.
 * The most common use case of exceedance has been optimised
-* Unused tables deleted.
+
 
 ### Test Changes
 
