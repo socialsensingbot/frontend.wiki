@@ -7,6 +7,7 @@
 * Lots of small changes to help support retrospective data display made to support the demo environment.
 * Filter by Region gets its filter list from ref_geo_regions now. ref_geo_regions is the authoritative source of region data from now onwards.
 * Numerous performance fixes in the app to reduce latency in the application itself, which became noticeable now the DB optimisations are in place.
+* Potentially sensitive (i.e. porn, violence etc.) tweets are now made transparent (making them de-emphasised) and __no media__ will be shown for those tweets.
 
 ### Server (Lambda) Changes
 * The server call for the new stats calculation uses the same REST request, the old one is now .../complex-stats ready for the addition of more complex criteria.
