@@ -2,6 +2,19 @@
 
 Most of this release is dedicated to the new (public) display mode. A read only, animated version of the map specifically for displaying on overhead (public) displays. This has not required any corresponding database changes, it has required the addition of a single new REST path of `/map/:map/region-type/:regionType/text-for-public-display`, this is paged with the `page` and `pageSize` values in the request body.
 
+## Application Changes
+### Public Display Mode
+
+A new option has been added to the top menu to provide a display mode, which is reachable from the map. 
+After clicking on *display* the user is presented with a dialog box with configuration options the first of which chooses preset or current map view. If a preset is used only the speed of animation speed can be selected by the user. If the current map view is used then additionally the start date for the animation and the visible window step & size can be configured. Sensible defaults have been provided.
+
+Upon clicking 'Open' the user is presented with a new screen, this screen is not intended to be interactive, most interactions have been removed and the intention is to remove them all possible ones. The reason for the lack of interactions is that the display is animated and user interactions will clash with the animations.
+
+The display screen has a selection of tweets, with the better tweets given priority. These scroll at a rate specified in the preferences. In the 'all' mode (see 'publicDisplayTweetScroll') it is a selection of the best tweets from the entire time window. In the 'window' mode it is a sorted set of tweets from the current displayed (rolling) time window.
+
+To close the display screen and return to the 'map' view, the user should click on the top right `X` button.
+ 
+
 ## Configuration Changes
 
 ```
