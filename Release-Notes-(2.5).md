@@ -14,6 +14,7 @@ The display screen has a selection of tweets, with the better tweets given prior
 
 To close the display screen and return to the 'map' view, the user should click on the top right `X` button.
  
+Note the display screen is fully responsive and can be viewed at any resolution (down to mobile phones) and either portrait or landscape aspect.
 
 ## Configuration Changes
 
@@ -34,6 +35,12 @@ The `publicDisplayTweetScroll` is how tweets should be scrolled through `all` wi
 
 The maximum number of tweets to display in the `all` mode is determined by `publicDisplayMaxTweets`. These tweets are the best tweets from the first `publicDisplayMaxTweetsRetrieved` from the time window. So with the above settings 200 tweets are retrieved (max) and the best 60 are displayed. Increasing the retrieval size has a performance impact on the initial load. Note that if the number of actual tweets retrieved is less than `publicDisplayMaxTweets` then all but the blacklisted and 'potentially sensitive' tweets will be displayed.
 
+
+## Testing
+
+A new test for CSV downloading has been added, an extensive clear up of all tests has been performed. Tests are once again required for builds on the release branches. A bug had stopped failures from failing a build.
+
+At present there are no specific tests for the public display, awaiting feature stability before starting on them.
 
 ## Issues Resolved
 
