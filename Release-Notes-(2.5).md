@@ -25,10 +25,15 @@ The maximum number of tweets to display in the `all` mode is determined by `publ
 ## Issues Resolved
 
 Create a version suitable for use in a display mode. customer enhancement #249 
+
 Put the hazard name in the default csv filename enhancement internal #428
+
 Add "today" and "yesterday" as options in the time window menu? customer enhancement #376 
+
 Can the map show the time/date of last update somewhere customer enhancement #375
+
 CSV Download Test internal testing #422
+
 Support Snow Hazard customer enhancement #294
 
 Also included in this release are enhancements to the integration tests, including the testing of CSV download files.
