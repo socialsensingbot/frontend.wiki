@@ -38,4 +38,4 @@ Support Snow Hazard customer enhancement #294
 
 Also included in this release are enhancements to the integration tests, including the testing of CSV download files.
 
-**Full Changelog**: https://github.com/socialsensingbot/frontend/compare/2.3.2...2.5
+**Full Changelog**: https://github.com/socialsensingbot/frontend/compare/2.4.4...2.5
