@@ -35,6 +35,66 @@ The `publicDisplayTweetScroll` is how tweets should be scrolled through `all` wi
 
 The maximum number of tweets to display in the `all` mode is determined by `publicDisplayMaxTweets`. These tweets are the best tweets from the first `publicDisplayMaxTweetsRetrieved` from the time window. So with the above settings 200 tweets are retrieved (max) and the best 60 are displayed. Increasing the retrieval size has a performance impact on the initial load. Note that if the number of actual tweets retrieved is less than `publicDisplayMaxTweets` then all but the blacklisted and 'potentially sensitive' tweets will be displayed.
 
+### The Best Algorithm
+
+```typescript
+
+    private cleanTweetsAndLimit(tweets: Tweet[]): Tweet[] {
+        // remove blacklisted
+        tweets = tweets.filter(i => this.filterTweet(i));
+        // remove duplicates
+        const map = {};
+        tweets.forEach(i => {
+            return map[JSON.stringify(i.tokens)] = i;
+        });
+        tweets = Object.values(map);
+
+        // if there are spare tweets, clean out the rubbish ones
+        // this is done at each stage until we get to `publicDisplayMaxTweets` tweets
+        // so these filters are conditional and not always applied
+        // the order is important. the earlier the rule the more important it is
+
+        // filter out greylisted (contains low quality words)
+        if (tweets.length > this.pref.combined.publicDisplayMaxTweets) {
+            tweets = tweets.filter(i => !i.greylisted);
+        }
+        // filter out more spammy users
+        if (tweets.length > this.pref.combined.publicDisplayMaxTweets) {
+            tweets = tweets.filter(i => i.json.user.followers_count / (i.json.user.friends_count || 1) > 1);
+        }
+        // filter out all tweets without a photo
+        if (tweets.length > this.pref.combined.publicDisplayMaxTweets && tweets.filter(
+            i => i.mediaCount !== 0).length > this.pref.combined.publicDisplayMaxTweets / 2) {
+            tweets = tweets.filter(i => i.mediaCount !== 0);
+        }
+        // filter out tweets with urls but don't contain images (usually promotional tweets)
+        if (tweets.length > this.pref.combined.publicDisplayMaxTweets) {
+            tweets = tweets.filter(i => !(i.mediaCount === 0 && i.json.entities?.urls?.length > 0));
+        }
+        // filter out tweets with oo many mentions (3+) usually promotional/activism tweets
+        if (tweets.length > this.pref.combined.publicDisplayMaxTweets) {
+            tweets = tweets.filter(i => !(i.json.entities?.user_mentions?.length > 2));
+        }
+        // filter out tweets with too many hashtags (3+) usually promotional/activism tweets
+        if (tweets.length > this.pref.combined.publicDisplayMaxTweets) {
+            tweets = tweets.filter(i => !(i.json.entities?.hashtags?.length > 2));
+        }
+        // filter out tweets from verified users, usually news/broadcast tweets
+        // they rarely contain direct eyewitness reporting
+        if (tweets.length > this.pref.combined.publicDisplayMaxTweets) {
+            tweets = tweets.filter(i => !i.json.user.verified);
+        }
+        // sort tweets so that when we slice them we slice off the least relevant
+        tweets.sort((i, j) => {
+            return this.allTweetSortOrderForTweet(i) - this.allTweetSortOrderForTweet(j);
+        });
+
+        // okay now slice off any remaining excess tweets
+        return tweets.slice(0, this.pref.combined.publicDisplayMaxTweets);
+    }
+```
+
+
 
 ## Testing
 
