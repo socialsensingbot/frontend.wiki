@@ -37,6 +37,8 @@ The maximum number of tweets to display in the `all` mode is determined by `publ
 
 ### The Best Algorithm
 
+The selection of the best tweets is done by reducing the tweets from the retrieved (`publicDisplayMaxTweetsRetrieved`) to the displayed (`publicDisplayMaxTweets`). The algorithm below is used to reduce the tweets : 
+
 ```typescript
 
     private cleanTweetsAndLimit(tweets: Tweet[]): Tweet[] {
